@@ -1,32 +1,28 @@
-using System.Diagnostics;
-using EventEase.Models;
+using EventEase.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace EventEase.Controllers
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly EventEaseContext _context;
+
+    public HomeController(EventEaseContext context)
     {
-        private readonly ILogger<HomeController> _logger;
+        _context = context;
+    }
 
-        public HomeController(ILogger<HomeController> logger)
+    public IActionResult Index()
+    {
+        var model = new HomeViewModel
         {
-            _logger = logger;
-        }
+            Venues = _context.Venues.ToList(),
+            Events = _context.Events.ToList(),
+            Bookings = _context.Bookings
+                .Include(b => b.Event)
+                .Include(b => b.Venue)
+                .ToList()
+        };
 
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        return View(model);
     }
 }

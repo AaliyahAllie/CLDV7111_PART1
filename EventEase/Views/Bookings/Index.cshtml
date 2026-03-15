@@ -1,0 +1,31 @@
+﻿@model IEnumerable<EventEase.Models.Booking>
+
+<h2>Bookings</h2>
+
+<a asp-action="Create">Add Booking</a>
+
+<table class="table">
+
+    <tr>
+        <th>Event</th>
+        <th>Venue</th>
+        <th>Booking Date</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.Event?.EventName</td>
+            <td>@item.Venue?.VenueName</td>
+            <td>@item.BookingDate</td>
+
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
+            </td>
+
+        </tr>
+    }
+
+</table>
